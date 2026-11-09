@@ -120,6 +120,7 @@ mod submit_event;
 mod svg_attr_sizing;
 mod svg_background_size;
 mod svg_text_fonts;
+mod table_cell_height;
 mod text_decoration_snapping;
 mod text_geometry;
 mod text_input_caret;
