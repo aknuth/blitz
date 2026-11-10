@@ -120,6 +120,7 @@ mod submit_event;
 mod svg_attr_sizing;
 mod svg_background_size;
 mod svg_text_fonts;
+mod table_auto_extra_width;
 mod table_cell_height;
 mod table_fixed_extra_width;
 mod table_percent_columns;
