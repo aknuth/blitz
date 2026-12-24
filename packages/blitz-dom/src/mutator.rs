@@ -424,6 +424,12 @@ impl DocumentMutator<'_> {
             return;
         }
 
+        if name.expanded() == nsname!("background") {
+            // Restyled as any attribute change; only the hint's URL is resolved here.
+            element.flush_style_attribute(&self.doc.guard, &self.doc.url.url_extra_data());
+            return;
+        }
+
         if name.expanded() == nsname!("style") {
             element.flush_style_attribute(&self.doc.guard, &self.doc.url.url_extra_data());
             node.set_restyle_hint(RestyleHint::RESTYLE_STYLE_ATTRIBUTE);
@@ -586,7 +592,10 @@ impl DocumentMutator<'_> {
             return;
         }
 
-        if name.expanded() == nsname!("style") {
+        if name.expanded() == nsname!("background") {
+            // Restyled as any attribute change; only the hint's URL is resolved here.
+            element.flush_style_attribute(&self.doc.guard, &self.doc.url.url_extra_data());
+        } else if name.expanded() == nsname!("style") {
             element.flush_style_attribute(&self.doc.guard, &self.doc.url.url_extra_data());
             node.set_restyle_hint(RestyleHint::RESTYLE_STYLE_ATTRIBUTE);
         } else if (tag, attr) == tag_and_attr!("input", "checked") {

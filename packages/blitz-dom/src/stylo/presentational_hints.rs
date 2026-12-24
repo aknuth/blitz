@@ -86,9 +86,13 @@ where
     } else {
         None
     };
-    for block in [element_hints.own.as_ref(), cell_padding]
-        .into_iter()
-        .flatten()
+    for block in [
+        element_hints.own.as_ref(),
+        elem.background_attribute.as_ref(),
+        cell_padding,
+    ]
+    .into_iter()
+    .flatten()
     {
         hints.push(ApplicableDeclarationBlock::from_declarations(
             StyleSourceBorrow::from_declarations(block.borrow_arc()),
